@@ -1,0 +1,33 @@
+Confirmed planets in catalogue: 5061
+
+[1] Kepler's third law  (log P = slope * log a + c)
+    n = 2267 planets, slope = 1.496 +/- 0.002  (theory: 1.5), R^2 = 0.9957
+
+[2] Habitable-zone search
+    planets with known size and starlight: 3635
+    Earth-sized (0.5-1.6 R_earth): 832
+    Earth-like (size AND starlight in habitable zone): 10 = 0.28% of measured planets
+         name  radius_earth  flux_earth  system_distance  discoveryyear
+   LP 890-9 c          1.37        0.96            32.43         2022.0
+ TRAPPIST-1 d          0.78        1.06            12.43         2017.0
+    TOI-700 d          1.14        0.86            31.07         2020.0
+Kepler-1649 c          1.06        0.76            92.43         2020.0
+ Kepler-442 b          1.35        0.72           342.00         2015.0
+    TOI-715 b          1.55        0.67            42.40         2023.0
+ TRAPPIST-1 e          0.91        0.62            12.43         2017.0
+ Kepler-446 c          1.13        0.61           120.00         2015.0
+Kepler-1229 b          1.40        0.49           267.46         2016.0
+  Kepler-62 f          1.44        0.41           368.00         2013.0
+
+[3a] Small planets (<2 R_earth) before vs since 2010 (chi-square test)
+small         big  small
+era                     
+before 2010    61      1
+since 2010   2530   1428
+    share small: before 2010 1.6%, since 2010 36.1%   chi2 = 30.2, p = 4.0e-08
+
+[3b] Where are the Earth-sized planets we found?
+    too hot 98.0%, habitable zone 1.2%, too cold 0.8%
+    median orbital period of Earth-sized planets: 4.7 days (Earth: 365)
+
+Figures written to figures/ (PDF) and docs/ (PNG).
