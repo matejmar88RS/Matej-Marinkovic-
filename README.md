@@ -22,26 +22,23 @@ Are there Earth-like planets out there, and why have we found so few?
 - But **98%** of the 832 Earth-sized planets found are too close to their star (median orbital period 4.7 days). Earth-like planets look rare mainly because they are the hardest to detect.
 
 ## Repository structure
+All files are in the repository root:
 ```
-├── README.md
-├── code/
-│   └── analysis.py              # all analyses + figures
-├── data/
-│   ├── open_exoplanet_catalogue.csv   # raw data
-│   └── earthlike_candidates.csv       # output: the 10 Earth-like planets
-├── figures/                     # figures exported as PDF
-│   ├── fig1_habitable_zone.pdf
-│   ├── fig2_detection_bias.pdf
-│   └── fig3_kepler_law.pdf
-├── results.txt                  # printed output of analysis.py
-└── docs/                        # website source (served by GitHub Pages)
-    ├── index.html
-    └── *.png
+├── README.md                     # this file
+├── analysis.py                   # all analyses + figures
+├── open_exoplanet_catalogue.csv  # raw data
+├── earthlike_candidates.csv      # output: the 10 Earth-like planets
+├── results.txt                   # printed output of analysis.py
+├── fig1_habitable_zone.pdf       # figures exported as PDF
+├── fig2_detection_bias.pdf
+├── fig3_kepler_law.pdf
+├── index.html                    # website source (served by GitHub Pages)
+└── fig1/2/3 *.png                # images used by the website
 ```
 
 ## How to reproduce
 ```bash
 pip install pandas numpy scipy matplotlib
-python code/analysis.py
+python analysis.py
 ```
-This prints all results and regenerates the figures in `figures/` (PDF) and `docs/` (PNG for the website).
+This prints all results and regenerates the PDF figures and the PNG images for the website.

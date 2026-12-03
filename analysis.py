@@ -1,8 +1,8 @@
 """
 Project Advanced Math - Are there Earth-like planets out there, and why have we found so few?
 
-Data: Open Exoplanet Catalogue (data/open_exoplanet_catalogue.csv)
-Run from the repository root:   python code/analysis.py
+Data: Open Exoplanet Catalogue (open_exoplanet_catalogue.csv)
+Run:   python analysis.py
 
 Analyses
   1. Kepler's third law: linear regression of log(period) on log(semi-major axis).
@@ -12,7 +12,7 @@ Analyses
   3. Detection bias: chi-square test on the share of small planets found before vs since
      the Kepler telescope (2010), and where Earth-sized planets sit (too hot / habitable / too cold).
 
-Outputs: figures/*.pdf (+ PNG copies in docs/ for the website) and printed results.
+Outputs: fig*.pdf, PNG copies for the website, earthlike_candidates.csv and printed results.
 """
 
 from pathlib import Path
@@ -25,12 +25,11 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "open_exoplanet_catalogue.csv"
-FIG = ROOT / "figures"
-WEB = ROOT / "docs"
-FIG.mkdir(exist_ok=True)
-WEB.mkdir(exist_ok=True)
+# All files live in the repository root (same folder as this script)
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "open_exoplanet_catalogue.csv"
+FIG = ROOT   # PDF figures
+WEB = ROOT   # PNG copies used by the website (index.html)
 
 # Unit conversions (the catalogue uses Jupiter units for planets, Sun units for stars)
 EARTH_RADII_PER_JUPITER = 11.209
@@ -84,7 +83,7 @@ print(f"    Earth-like (size AND starlight in habitable zone): {len(earthlike)} 
       f"= {100 * len(earthlike) / len(hz):.2f}% of measured planets")
 cols = ["name", "radius_earth", "flux_earth", "system_distance", "discoveryyear"]
 print(earthlike[cols].round(2).to_string(index=False))
-earthlike[cols].round(2).to_csv(ROOT / "data" / "earthlike_candidates.csv", index=False)
+earthlike[cols].round(2).to_csv(ROOT / "earthlike_candidates.csv", index=False)
 
 # ------------------------------------------- Analysis 3: detection bias
 # (a) Did the Kepler space telescope (launched 2009) change what we find?
@@ -174,4 +173,4 @@ ax.set_title("Kepler's third law holds for exoplanets")
 ax.legend(frameon=False)
 save(fig, "fig3_kepler_law")
 
-print("\nFigures written to figures/ (PDF) and docs/ (PNG).")
+print("\nFigures written as PDF (for the report) and PNG (for the website).")
